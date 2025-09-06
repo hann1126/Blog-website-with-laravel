@@ -1,61 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📰 Blog Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Project ini adalah aplikasi **Blog Website** berbasis **Laravel** dengan fitur manajemen konten menggunakan **Filament Admin Panel**, **MySQL** sebagai database, dan **Tailwind CSS** untuk tampilan frontend.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Fitur Utama
+- **Homepage** menampilkan daftar artikel terbaru.
+- **Detail Artikel** dengan URL slug.
+- **Admin Panel (Filament)** untuk manajemen:
+  - Artikel (CRUD)
+  - Kategori (CRUD)
+  - Komentar (CRUD)
+  - Tag (CRUD)
+- **Autentikasi Admin** menggunakan Filament.
+- **Database Migration** untuk struktur tabel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Teknologi yang Digunakan
+- [Laravel](https://laravel.com/) - Backend Framework
+- [Filament](https://filamentphp.com/) - Admin Panel
+- [MySQL](https://www.mysql.com/) - Database
+- [Tailwind CSS](https://tailwindcss.com/) - Styling
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📂 Struktur Routing
+```php
+Route::get('/', [UserController::class, 'index'])->name('home');
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Route::get('/article/{slug}', [UserController::class, 'details'])->name('details');
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `/` → Homepage (list artikel)
+- `/article/{slug}` → Detail artikel berdasarkan slug
+- `/admin` → Admin panel Filament
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## ⚙️ Instalasi & Setup
 
-### Premium Partners
+### 1. Clone Repository
+```bash
+git clone https://github.com/username/blog-website.git
+cd blog-website
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Install Dependencies
+```bash
+composer install
+npm install && npm run dev
+```
 
-## Contributing
+### 3. Konfigurasi Environment
+Salin file `.env.example` menjadi `.env` lalu sesuaikan:
+```bash
+cp .env.example .env
+```
+Atur database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=blog_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Generate Key
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+### 5. Jalankan Migration
+```bash
+php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 6. Jalankan Server
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+Buka aplikasi di:  
+👉 `http://127.0.0.1:8000`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🔑 Login Admin Filament
+Akses Admin Panel melalui:  
+👉 `http://127.0.0.1:8000/admin`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> Buat akun admin terlebih dahulu menggunakan seeder atau register manual sesuai setup Anda.
+
+---
+
+## 📌 Catatan
+- Pastikan Node.js dan Composer sudah terinstall.
+- Gunakan `php artisan migrate:fresh --seed` saat ingin reset database dengan seeder.
+- Tailwind digunakan untuk styling frontend agar lebih fleksibel.
+
+---
+
+## 📄 Lisensi
+Proyek ini dirilis dengan lisensi [MIT](LICENSE).
